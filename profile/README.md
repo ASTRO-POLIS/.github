@@ -2,87 +2,83 @@
 
 ## What is POLIS?
 
-POLIS is an open standard for describing astronomical observing facilities on Earth and in space. It was developed out of a need for a common way of obtaining information about observatories, their instruments, capabilities and access arrangements.
+POLIS is being developed as an open standard for describing and discovering astronomical observing facilities on Earth and elsewhere in the Solar System. It arises from the need for a common way of obtaining information about observatories, their instruments, capabilities and access arrangements.
 
-Similar in principle to the Domain Name System (DNS), POLIS provides a distributed directory of observing facilities. Information can be maintained by the people who operate these facilities and made available through POLIS Providers to researchers, astronomers, observatory networks and software applications.
+A facility can begin with a small package of static JSON files, published on a web server without a connection to observatory-control software or a query service. Facility operators can maintain these descriptions and revise the files as details change.
 
-One of our aims is to make working across observing facilities easier, starting with knowing what each can offer. Further levels of the standard are designed to support the exchange of operational information and the coordination of observations between sites.
+POLIS is intended for professional and amateur observatories, ground-based and space-based instruments, and mobile or temporary observing installations. Its model serves professional and amateur astronomy through information on observing resources and access arrangements. It also provides for visitor information and descriptions of objects of educational interest, helping educators, students and the public find facilities and arrange educational activities or visits. Names and descriptions can be recorded in multiple languages and scripts.
 
-POLIS is intended for all types of observing facilities, including professional and amateur observatories, ground-based and space-based instruments, and mobile or temporary observing installations.
+If you would like to try describing your facility, have a look at the [Byurakan example](#first-light-the-byurakan-example) or write to us at [polis@tuparev.com](mailto:polis@tuparev.com).
+
+## First light: the Byurakan example
+
+On 17 September 2026, we presented *POLIS: Public Observatory Location and Information Service – first light* at [Our Unstable Universe](https://www.bao.am/meetings/meetings/BAO80/programme.php), the symposium marking the 80th anniversary of the Byurakan Astrophysical Observatory in Armenia.
+
+The Level 1 demonstration uses POLIS version `0.1.0-alpha.1`. Its linked JSON records describe the observing site, its geographic location and the V. A. Ambartsumian Museum, showing how these descriptions can be organised as a static data package.
+
+You can [download the conference example](https://github.com/ASTRO-POLIS/polis-providers/blob/dev/sites/polis-bao_conference.zip) and inspect the records in its `polis/` directory using a text editor. The archive contains placeholder values and some inconsistencies that require review before adapting it; we welcome corrections and experience from observatories trying the example.
+
+Further work includes completing observatory and device descriptions and the tools for maintaining and reading POLIS data.
 
 ## The three service levels of POLIS
 
-POLIS distinguishes between three levels of services, allowing observatories to participate according to their needs and the extent to which their infrastructure is automated.
+POLIS distinguishes three service levels, allowing facilities to participate according to their needs and the extent to which their infrastructure is automated.
 
 | Service level | Description |
-|---|---|
-| **Level 1 — Static information** | Describes an observing facility, its location, instruments, supported configurations and access arrangements. Information is updated whenever changes are made to the facility. |
-| **Level 2 — Dynamic information** | Provides information on changing instrument configurations, known changes in operational status, observing plans and longer-term scheduling and reservations. |
-| **Level 3 — Real-time information** | Provides real-time information on observatory and instrument status and is designed to support observation scheduling, communication between observatories and collaborative observations. |
+| --- | --- |
+| **Level 1 — Static information** | Maintained descriptions of facilities, their location, instruments, configurations and access arrangements. Demonstrated by the Byurakan package. |
+| **Level 2 — Operational information** | Proposed information on configuration changes, known periods of unavailability and observation plans. |
+| **Level 3 — Real-time information** | Proposed real-time observatory and instrument state, envisaged through a dynamic web service. |
 
-A Level 1 implementation requires no connection to telescope-control software. The information can be maintained manually or through software supporting the POLIS standard. Implementation of the second and third service levels is optional.
+A facility can participate at Level 1 alone. Level 2 updates could also be published by revising files; a dynamic API need not be required. Detailed definitions and integrations for Levels 2 and 3, including the Level 3 APIs, remain under development.
 
-These further levels are designed to help coordinate observations across facilities, for example, to observe the same astronomical target simultaneously with different instruments or to maintain continuous monitoring of a target across observatories at different geographical longitudes.
+The higher levels are intended to provide information for coordinating observations, for example when observing a target simultaneously with different instruments or maintaining continuous coverage from sites at different longitudes.
 
 ## POLIS Providers
 
-A POLIS Provider makes information about observing facilities available in accordance with the POLIS standard and its query APIs.
+POLIS Providers publish and maintain these descriptions for astronomers, observatory networks and software applications. A provider can describe one or more observing sites and can be operated by a facility itself or by another organisation.
 
-The standard distinguishes between four types of providers:
+In the Level 1 package, the provider’s own record identifies the publisher, while its provider directory lists other known providers and where they can be reached. This forms part of the distributed directory design, conceptually similar to the Domain Name System (DNS).
 
-- **Public:** Providers making information about observing facilities available to the wider astronomical community.
-- **Private:** Providers supporting the internal infrastructure of individual organisations or serving as local caches.
-- **Mirror:** Providers serving as backups to public providers.
-- **Experimental:** Providers used to develop and test new functionality and future versions of the standard.
+Provider roles include:
 
-This distributed architecture is intended to avoid a single point of failure. Different providers can offer complete or partial services.
+- **Public:** Making facility descriptions available to the wider astronomical community.
+- **Private:** Supporting the internal information needs of individual organisations.
+- **Mirror:** Acting as backups to other providers.
+- **Experimental:** Developing and testing new functionality or future versions of the standard.
 
-Further information on provider types, requirements and the architecture of POLIS can be found in the [POLIS repository](https://github.com/ASTRO-POLIS/polis).
-
-## POLIS — First light
-
-On 17 September 2026, we presented *POLIS: Public Observatory Location and Information Service – first light* at [Our Unstable Universe](https://www.bao.am/meetings/meetings/BAO80/programme.php), the international symposium marking the 80th anniversary of the Byurakan Astrophysical Observatory of NAS RA in Armenia.
-
-The presentation demonstrated an initial Level 1 implementation using static JSON files to describe Byurakan's observing facilities.
-
-Our work now extends to further observatory descriptions, the development of tools for maintaining and accessing this information, and the further service levels of the POLIS standard.
+The detailed provider classifications and requirements are still being refined. Further information is available in the [POLIS repository](https://github.com/ASTRO-POLIS/polis).
 
 ## Project repositories
 
 ### [polis](https://github.com/ASTRO-POLIS/polis)
 
-The main repository of the POLIS project. It contains the documentation of the POLIS standard, its architecture, service levels, provider types, and requirements for data formats and query APIs.
+The project overview, draft standard documentation and design discussions. The [`dev` branch](https://github.com/ASTRO-POLIS/polis/tree/dev) contains additional draft documentation and earlier proposals.
 
-The most current documentation, proposals for new functionality and example files can be found in the [`dev` branch](https://github.com/ASTRO-POLIS/polis/tree/dev).
+### [swift-polis](https://github.com/ASTRO-POLIS/swift-polis/tree/dev)
 
-### [swift-polis](https://github.com/ASTRO-POLIS/swift-polis)
+Development source for the `SwiftPolis` library and a basic `polis` command-line tool for working with provider data. Development work is on `dev`; `main` contains an older implementation. The tools remain under development, so check the selected revision before relying on a particular operation.
 
-A Swift implementation of the POLIS standard, containing API types and a predefined set of commonly used constants.
+### [polis-providers](https://github.com/ASTRO-POLIS/polis-providers/tree/dev)
 
-Where possible, types follow those defined in [RTML (Remote Telescope Markup Language)](http://www.astro.physik.uni-goettingen.de/~hessman/misc/RTML-3.2b.xsd).
-
-The implementation includes tests for encoding and decoding POLIS data in JSON, with XML support envisaged.
-
-### [polis-providers](https://github.com/ASTRO-POLIS/polis-providers)
-
-The repository dedicated to POLIS Providers.
+Provider and example data, including the Byurakan conference package on `dev`. Start here to inspect the records or prepare a description of your own facility.
 
 ## How to contribute
 
-The usefulness of POLIS depends to a large extent on the participation of the astronomical community. The people best placed to describe an observatory and keep its information up to date are those who operate it.
+We welcome observatories interested in describing their facilities through POLIS. If you help run an observing facility, we would be glad to hear what you need to publish. A link to your facility and a few lines about your needs would help us start the discussion.
 
-We welcome contributions from observatories interested in making information about their facilities available through POLIS, checking and extending the information already collected, or helping us test and further develop the standard.
+If you try preparing a description, please tell us which information is difficult to represent, which details are missing and where the documentation needs clarification. Contributions can also include checking and extending information already collected.
 
-We are equally interested in hearing from researchers, developers, teachers and amateur astronomers about how they would use POLIS and what information would be useful to them.
+Our experience is mainly in optical astronomy. We particularly welcome input from radio astronomers and from designers and operators of satellites and rovers on the information needed to describe their instruments and operations.
 
-For contributions, questions or further input, please contact us at [polis@tuparev.com](mailto:polis@tuparev.com).
+If you are an astronomer, teacher, student or amateur astronomer, please tell us what you would need to know when selecting an instrument, planning observations or arranging an educational activity or public visit. Developers are welcome to try reading the example and report difficulties with the format or supporting tools. This experience will help us refine the standard.
+
+For facility descriptions, corrections, questions or suggestions, please contact us at [**polis@tuparev.com**](mailto:polis@tuparev.com).
 
 ## About the project
 
-The idea for POLIS emerged from discussions at the Heterogeneous Telescope Networks (HTN) conferences in Tucson and Göttingen on exchanging information between observatories and negotiating observing time.
+Earlier discussions at the Heterogeneous Telescope Networks (HTN) conferences in Tucson and Göttingen considered how observatories could exchange information and negotiate observing time.
 
-Following earlier work on a prototype and subsequent developments within the [SkyObserver](https://www.sky.observer) initiative, ASTRO-POLIS was established as an open-source project in November 2020.
+The immediate motivation for POLIS arose in discussions between Georg Tuparev and Frederic Hessman in 2020 about making information on telescope availability easier to share. Both had worked on Remote Telescope Markup Language (RTML) and its application to the MONET telescope network. ASTRO-POLIS was established on GitHub in November 2020.
 
-The POLIS project is published under the MIT License.
-
-[POLIS Observer](https://polis.observer/) · [SkyObserver](https://www.sky.observer) · [Tuparev Technologies](https://tuparev.com)
+The [polis repository](https://github.com/ASTRO-POLIS/polis/blob/main/LICENSE) uses the MIT License. Please consult the individual repositories for the licence terms applicable to their contents.
