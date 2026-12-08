@@ -24,15 +24,20 @@ Further work includes completing observatory and device descriptions and the too
 
 POLIS distinguishes three service levels, allowing facilities to participate according to their needs and the extent to which their infrastructure is automated.
 
-| Service level | Description |
-| --- | --- |
-| **Level 1 — Static information** | Maintained descriptions of facilities, their location, instruments, configurations and access arrangements. Demonstrated by the Byurakan package. |
-| **Level 2 — Operational information** | Proposed information on configuration changes, known periods of unavailability and observation plans. |
-| **Level 3 — Real-time information** | Proposed real-time observatory and instrument state, envisaged through a dynamic web service. |
+<picture>
+  <source
+    media="(prefers-color-scheme: dark)"
+    srcset="https://raw.githubusercontent.com/ASTRO-POLIS/.github/main/profile/Figures/POLISServiceLevelsDark.png">
+  <img
+    src="https://raw.githubusercontent.com/ASTRO-POLIS/.github/main/profile/Figures/POLISServiceLevelsLight.png"
+    alt="The three POLIS service levels: static facility descriptions at Level 1, proposed operational information at Level 2, and proposed real-time state at Level 3. Integration effort increases towards Level 3."
+    width="900">
+</picture>
 
-A facility can participate at Level 1 alone. Level 2 updates could also be published by revising files; a dynamic API need not be required. Detailed definitions and integrations for Levels 2 and 3, including the Level 3 APIs, remain under development.
+*The three POLIS service levels and their integration requirements. The widening band indicates increasing integration effort from Level 1 to Level 3. Level 1 is demonstrated by the Byurakan example; Levels 2 and 3 remain under development.*
 
-The higher levels are intended to provide information for coordinating observations, for example when observing a target simultaneously with different instruments or maintaining continuous coverage from sites at different longitudes.
+A facility can participate at Level 1 alone. Level 2 would add operational changes and planning information, which could also be published through file updates. Level 3 would report real-time observatory and instrument state through a dynamic service. These higher levels are intended to provide information for coordinating observations, for example when observing a target simultaneously with different instruments or maintaining continuous coverage from sites at different longitudes. Detailed definitions and integrations for the higher levels remain under development.
+
 
 ## POLIS Providers
 
